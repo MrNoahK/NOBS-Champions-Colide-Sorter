@@ -1,0 +1,136 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2575.6">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!DOCTYPE html&gt;</p>
+<p class="p1">&lt;html lang="en"&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;meta charset="utf-8" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;meta name="viewport" content="width=device-width,initial-scale=1" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;title&gt;NOBS Champions Collide Sorter&lt;/title&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;style&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>body { font-family: Arial, sans-serif; margin: 24px auto; max-width: 640px; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>h1 { margin: 0 0 8px; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.note { color: #555; margin-bottom: 16px; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>#mainTable { font-size: 18px; text-align: center; width: 100%; border-spacing: 10px 5px; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>#leftField, #rightField, .middleField {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border: 1px solid #000; height: 120px; cursor: pointer; vertical-align: middle;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>#leftField, #rightField { width: 40%; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.middleField { width: 20%; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>#resultField table { width: 100%; border-collapse: collapse; margin-top: 16px; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>#resultField th, #resultField td { border: 1px solid #000; padding: 6px; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>#resultField th { background: #000; color: #fff; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/style&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p1">&lt;body&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;h1&gt;NOBS Champions Collide Sorter&lt;/h1&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="note"&gt;“I Like Both” / “No Opinion” = tie. Too many ties can reduce quality.&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;table id="mainTable"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;tr&gt;&lt;td id="battleNumber" colspan="3"&gt;&lt;b&gt;Battle #1&lt;br&gt;0% sorted.&lt;/b&gt;&lt;/td&gt;&lt;/tr&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;tr&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;td id="leftField"<span class="Apple-converted-space">  </span>rowspan="2"&gt;&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;td class="middleField"&gt;I Like Both&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;td id="rightField" rowspan="2"&gt;&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/tr&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;tr&gt;&lt;td class="middleField"&gt;No Opinion&lt;/td&gt;&lt;/tr&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/table&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div id="resultField"&gt;&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const namMember = ["Absol","Analiese","Andi","Arlie","Ayanna","Bart","Blessed","Bray","Brit","Cest","Cold","Daisy","Devyn","Divine","DLS","Dylan","Eddie","Ella","Eva","Gible","Globalist","Holden","Irene","Jared","Joey Gray","Ky","Mikeal","Morgan","Noah","Noor","Nota","Pixie","Ray","Rockelle","Sandy","Sink","Splozo","Susabeth","Turcia"];</p>
+<p class="p1"><span class="Apple-converted-space">  </span>let lstMember=[], parent=[], equal=[], rec=[];</p>
+<p class="p1"><span class="Apple-converted-space">  </span>let cmp1,cmp2,head1,head2,nrec,numQuestion,totalSize,finishSize,finishFlag;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>function initList(){</p>
+<p class="p1"><span class="Apple-converted-space">    </span>let n=0; lstMember[n]=namMember.map((_,i)=&gt;i); parent[n]=-1; totalSize=0; n++;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>for(let i=0;i&lt;lstMember.length;i++){</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if(lstMember[i].length&gt;=2){</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const mid=Math.ceil(lstMember[i].length/2);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>lstMember[n]=lstMember[i].slice(0,mid); parent[n]=i; totalSize+=lstMember[n].length; n++;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>lstMember[n]=lstMember[i].slice(mid); <span class="Apple-converted-space">  </span>parent[n]=i; totalSize+=lstMember[n].length; n++;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>rec=Array(namMember.length).fill(0); nrec=0;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>equal=Array(namMember.length+1).fill(-1);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>cmp1=lstMember.length-2; cmp2=lstMember.length-1; head1=0; head2=0;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>numQuestion=1; finishSize=0; finishFlag=0;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>document.getElementById("leftField").onclick = ()=&gt;!finishFlag&amp;&amp;sortList(-1);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>document.getElementById("rightField").onclick= ()=&gt;!finishFlag&amp;&amp;sortList(1);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>document.querySelectorAll(".middleField").forEach(el=&gt;el.onclick=()=&gt;!finishFlag&amp;&amp;sortList(0));</p>
+<p class="p1"><span class="Apple-converted-space">    </span>showImage();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const toNameFace = n =&gt; namMember[n];</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>function showImage(){</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if(cmp1&lt;0){ showResult(); finishFlag=1; return; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const pct = Math.floor(finishSize*100/totalSize);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>document.getElementById("battleNumber").innerHTML = `Battle #${numQuestion}&lt;br&gt;${pct}% sorted.`;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>document.getElementById("leftField").textContent<span class="Apple-converted-space">  </span>= toNameFace(lstMember[cmp1][head1]);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>document.getElementById("rightField").textContent = toNameFace(lstMember[cmp2][head2]);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>numQuestion++;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>function sortList(flag){</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const pushFrom = side=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const src = side? lstMember[cmp2]:lstMember[cmp1];</p>
+<p class="p1"><span class="Apple-converted-space">      </span>let head <span class="Apple-converted-space">  </span>= side? head2:head1;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>rec[nrec++] = src[head++]; finishSize++;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>while(equal[rec[nrec-1]]!==-1){ rec[nrec++] = src[head++]; finishSize++; }</p>
+<p class="p1"><span class="Apple-converted-space">      </span>side? head2=head : head1=head;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>if(flag&lt;0) pushFrom(0);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>else if(flag&gt;0) pushFrom(1);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>else { pushFrom(0); equal[rec[nrec-1]] = lstMember[cmp2][head2]; pushFrom(1); }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>while(head1&lt;lstMember[cmp1].length &amp;&amp; head2===lstMember[cmp2].length){ rec[nrec++]=lstMember[cmp1][head1++]; finishSize++; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>while(head2&lt;lstMember[cmp2].length &amp;&amp; head1===lstMember[cmp1].length){ rec[nrec++]=lstMember[cmp2][head2++]; finishSize++; }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>if(head1===lstMember[cmp1].length &amp;&amp; head2===lstMember[cmp2].length){</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const parentIdx=parent[cmp1];</p>
+<p class="p1"><span class="Apple-converted-space">      </span>lstMember[parentIdx]=rec.slice(0,lstMember[cmp1].length+lstMember[cmp2].length);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>lstMember.pop(); lstMember.pop();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>cmp1-=2; cmp2-=2; head1=head2=0; rec.fill(0); nrec=0;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>if(cmp1&lt;0){</p>
+<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById("battleNumber").innerHTML = `Battle #${numQuestion-1}&lt;br&gt;${Math.floor(finishSize*100/totalSize)}% sorted.`;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>showResult(); finishFlag=1;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>showImage();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>function showResult(){</p>
+<p class="p1"><span class="Apple-converted-space">    </span>let ranking=1, same=1, html='&lt;table&gt;&lt;tr&gt;&lt;th&gt;Rank&lt;/th&gt;&lt;th&gt;Houseguest&lt;/th&gt;&lt;/tr&gt;';</p>
+<p class="p1"><span class="Apple-converted-space">    </span>for(let i=0;i&lt;namMember.length;i++){</p>
+<p class="p1"><span class="Apple-converted-space">      </span>html+=`&lt;tr&gt;&lt;td style="text-align:center"&gt;${ranking}&lt;/td&gt;&lt;td&gt;${namMember[lstMember[0][i]]}&lt;/td&gt;&lt;/tr&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if(i&lt;namMember.length-1){</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if(equal[lstMember[0][i]]===lstMember[0][i+1]) same++;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>else { ranking+=same; same=1; }</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>html+='&lt;/table&gt;';</p>
+<p class="p1"><span class="Apple-converted-space">    </span>document.getElementById("resultField").innerHTML=html;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>initList();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/script&gt;</p>
+<p class="p1">&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+</body>
+</html>
